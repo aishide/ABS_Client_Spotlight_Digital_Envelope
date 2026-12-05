@@ -212,7 +212,8 @@
   .rattle { animation: rattle .3s ease-in-out; }
   @keyframes rattle { 25% { transform: rotate(-10deg) translateY(-4px); } 50% { transform: rotate(10deg) translateY(-6px); } 75% { transform: rotate(-6deg); } }
   #fizz { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 61; }
-  .bottle { filter: drop-shadow(0 0 calc(var(--p, 0) * 16px) rgba(140,200,255,.8)); }
+  .bottle { filter: drop-shadow(0 0 calc(var(--p, 0) * 16px) rgba(140,200,255,.8)); user-select: none; -webkit-user-select: none; touch-action: none; }
+  .bstage { user-select: none; -webkit-user-select: none; }
   .rattle { animation-duration: .26s; }
   .bb { fill: rgba(255,255,255,.75); opacity: 0; animation: rise calc(var(--b) - var(--p, 0) * 1.8s) linear infinite; animation-delay: var(--dl); }
   @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-110px); opacity: 0; } }
@@ -690,7 +691,7 @@
       <div>
         <span class="tag"><i></i><span id="vStatus">Needle resting</span></span>
         <h2>The Spotlight Vinyl</h2>
-        <p>Drag the golden needle onto the record, or tap it, to start an elegant, modern groove.</p>
+        <p>As you scroll here the needle drops and the music starts on its own. Tap the needle any time to pause or play.</p>
         <button class="btn" id="vBtn" type="button">Drop needle and play</button>
       </div>
     </div>
@@ -761,9 +762,12 @@
             <path d="M52 40C50 80 52 110 48 150" stroke="#fff" stroke-opacity=".18" stroke-width="3" fill="none" stroke-linecap="round"/>
             <path d="M49 32H71L73 74H47Z" fill="url(#gf)"/>
             <rect x="35" y="142" width="50" height="72" rx="6" fill="#eaf5ff" stroke="#6fb0ec" stroke-width="1.5"/>
-            <use href="#abs" x="40" y="148" width="40" height="15" style="color:#0f2f5c"/>
-            <text x="60" y="184" text-anchor="middle" fill="#0f2f5c" font-family="Cormorant Garamond, serif" font-weight="700" font-size="9.5" textLength="44" lengthAdjust="spacingAndGlyphs">CUVÉE 2027</text>
-            <text x="60" y="198" text-anchor="middle" fill="#2f8df0" font-family="Inter, sans-serif" font-weight="600" font-size="6.5" letter-spacing="1.2">SPOTLIGHT</text>
+            <use href="#abs" x="41" y="146" width="38" height="14" style="color:#0f2f5c"/>
+            <text x="60" y="173" text-anchor="middle" fill="#0f2f5c" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="11" textLength="40" lengthAdjust="spacingAndGlyphs">SPOTLIGHT</text>
+            <text x="60" y="184" text-anchor="middle" fill="#2f8df0" font-family="Inter, sans-serif" font-weight="600" font-size="5.6" textLength="34" lengthAdjust="spacing">CUVÉE 2027</text>
+            <path d="M44 190H76" stroke="#c9a24a" stroke-width=".7"/>
+            <text x="60" y="199" text-anchor="middle" fill="#5f88b8" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="4.6" textLength="34" lengthAdjust="spacing">BRUT RÉSERVE</text>
+            <text x="60" y="207" text-anchor="middle" fill="#8aa3c2" font-family="Inter, sans-serif" font-size="3.4" textLength="14" lengthAdjust="spacing">750 ML</text>
             <g class="cork"><rect x="51" y="12" width="18" height="16" rx="3" fill="#d2a669"/><path d="M49 12C49 6 71 6 71 12L69 22H51Z" fill="url(#gf)"/></g>
             <g class="foam"><circle cx="52" cy="29" r="7"/><circle cx="60" cy="24" r="9"/><circle cx="68" cy="29" r="7"/><circle cx="56" cy="19" r="5"/><circle cx="65" cy="18" r="5.5"/>
               <path class="drip" d="M52 34C50 46 53 58 51 72"/><path class="drip" d="M68 34C70 48 67 60 69 78"/></g>
@@ -777,8 +781,8 @@
       </div>
       <div>
         <span class="tag"><i></i><span id="cStatus">Ready to shake</span></span>
-        <h2>ABS Cuvée celebration</h2>
-        <p>Tap or drag the bottle side to side to build pressure. At 100% the cork pops.</p>
+        <h2>The Spotlight Cuvée</h2>
+        <p>As you scroll here the bottle shakes and the cork pops by itself. Want another round? Recork it and shake it yourself.</p>
         <div class="bar-l"><span>Pressure</span><span id="cPct">0%</span></div>
         <div class="bar"><i id="cBar"></i></div>
         <button class="btn" id="shake" type="button">Shake bottle</button>
@@ -1045,7 +1049,7 @@
   })();
 
   $('#replay').addEventListener('click', () => {
-    opened = false; window.spotReset && window.spotReset(); setPlaying(false); resetBottle(); document.body.classList.remove('card-on'); page.classList.remove('in');
+    opened = false; window.spotReset && window.spotReset(); setPlaying(false); resetBottle(); window.autoReset && window.autoReset(); document.body.classList.remove('card-on'); page.classList.remove('in');
     setTimeout(() => {
       page.classList.remove('show'); stage.classList.remove('dim', 'is-open'); wrap.classList.remove('opened', 'off'); $('#sealwrap').classList.remove('lift'); window.resetOpen && window.resetOpen(); $('.letter').style.visibility = ''; document.querySelectorAll('.flyer').forEach((x) => x.remove()); page.classList.remove('cascade'); window.resetThread && window.resetThread(); window.flowReset && window.flowReset();
     }, 600);
@@ -1163,11 +1167,24 @@
     },
     stop() { if (!this.on) return; this.on = false; clearInterval(this.timer); this.m.gain.cancelScheduledValues(this.ctx.currentTime); this.m.gain.setTargetAtTime(0, this.ctx.currentTime, .25); },
     setVol(v) { this.vol = v; if (this.on && this.m) this.m.gain.setTargetAtTime(this.level(), this.ctx.currentTime, .08); },
-    sfx(kind) {
+    nbuf() { if (!this.nb || this.nbc !== this.ctx) { const c = this.ctx, len = c.sampleRate * 2, d = (this.nb = c.createBuffer(1, len, c.sampleRate)).getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; this.nbc = c; } return this.nb; },
+    burst(t, dur, vol, type, f, q, att, dest, pan) {
+      const c = this.ctx, s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.nbuf(); fl.type = type; fl.frequency.value = f; fl.Q.value = q || 1;
+      g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + att); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(fl); fl.connect(g);
+      let out = g; if (pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = pan; g.connect(p); out = p; } out.connect(dest || c.destination); s.start(t, Math.random() * 1.5, dur + .05);
+    },
+    /* a bottle being shaken: liquid sloshing, bubbles rattling, a soft fizz. k = how hard (0.15 soft to 1 firm) */
+    shakeSnd(t, k) {
+      k = Math.max(.15, Math.min(1, k)); const d = this.ctx.destination, n = 3 + Math.round(k * 2);
+      for (let i = 0; i < n; i++) this.burst(t + i * (.05 + Math.random() * .02), .075, .3 * k * (1 - i * .1), 'bandpass', 1100 + Math.random() * 1500, 1.4, .01, d, (Math.random() - .5) * .6);
+      this.burst(t, .36, .24 * k, 'lowpass', 850, .7, .1, d); this.burst(t + .02, .32, .1 * k, 'highpass', 6500, .7, .04, d);
+    },
+    sfx(kind, k) {
       this.init(); if (!this.ctx) return; const t = this.ctx.currentTime + .01, d = this.ctx.destination;
       if (kind === 'pop') { this.note('sine', 780, t, .15, .5, { f2: 110, dest: d }); [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.note('triangle', f, t + .18 + i * .09, .6, .07, { dest: d, lp: 4000 })); }
       else if (kind === 'ping') this.note('sine', 1174.66, t, .5, .05, { dest: d });
       else if (kind === 'swell') { this.note('sine', 90, t, 1, .06, { f2: 200, att: .35, dest: d }); [1318.5, 1760].forEach((f, i) => this.note('triangle', f, t + .5 + i * .12, .6, .025, { dest: d, lp: 5000 })); }
+      else if (kind === 'shake') this.shakeSnd(t, k == null ? 1 : k);
       else if (kind === 'tick') this.noise(t, .03, .035, 'highpass', 5000, d);
       else if (kind === 'wax') { this.note('sine', 190, t, .14, .1, { f2: 60, dest: d }); this.noise(t, .09, .05, 'bandpass', 900, d); }
       else if (kind === 'paper') this.noise(t, .42, .045, 'highpass', 3200, d);
@@ -1250,9 +1267,9 @@
     $('#cBar').style.width = v + '%'; $('#cPct').textContent = v + '%'; $('#bstage').style.setProperty('--p', Math.min(1, pressure / 100));
     if (!popped) $('#cStatus').textContent = v >= 70 ? 'Ready to burst' : v > 0 ? 'Building fizz' : 'Ready to shake';
   }
-  function shake(n) {
+  function shake(n, k) {
     if (popped) return;
-    pressure += n; AE.sfx('shake'); paint();
+    pressure += n; AE.sfx('shake', k == null ? Math.min(1, n / 22) : k); paint();
     bottle.classList.remove('rattle'); void bottle.offsetWidth; bottle.classList.add('rattle');
     if (pressure >= 100) {
       popped = true; pressure = 100; paint();
@@ -1264,17 +1281,21 @@
   function resetBottle() { popped = false; pressure = 0; fizz.reset(); $('#bstage').classList.remove('pop'); $('#shake').hidden = false; $('#recork').hidden = true; paint(); }
   $('#shake').addEventListener('click', () => shake(26));
   $('#recork').addEventListener('click', resetBottle);
-  bottle.addEventListener('click', () => shake(25));
+  let bottleDragged = false;
+  bottle.addEventListener('click', () => { if (!bottleDragged) shake(25); });
   bottle.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); shake(25); } });
   (function () {
-    let down = false, lx = 0, dir = 0;
-    bottle.addEventListener('pointerdown', (e) => { down = true; lx = e.clientX; bottle.setPointerCapture(e.pointerId); });
+    let down = false, sx = 0, lx = 0, ly = 0, dir = 0, acc = 0, travel = 0;
+    bottle.addEventListener('pointerdown', (e) => { down = true; sx = lx = e.clientX; ly = e.clientY; dir = 0; acc = 0; travel = 0; bottle.setPointerCapture(e.pointerId); });
     bottle.addEventListener('pointermove', (e) => {
       if (!down || popped) return;
-      const dx = e.clientX - lx; bottle.style.transform = 'rotate(' + Math.max(-18, Math.min(18, dx * .45)) + 'deg)';
-      if (Math.abs(dx) > 10) { const d = dx > 0 ? 1 : -1; if (d !== dir) { dir = d; shake(16); } lx = e.clientX; }
+      const dx = e.clientX - lx, dy = e.clientY - ly, v = Math.abs(dx) >= Math.abs(dy) ? dx : dy; lx = e.clientX; ly = e.clientY; travel += Math.hypot(dx, dy);
+      bottle.style.transform = 'rotate(' + Math.max(-18, Math.min(18, (e.clientX - sx) * .45)) + 'deg)';
+      if (Math.abs(v) < .5) return; const d = v > 0 ? 1 : -1;
+      if (d === dir) acc += v;
+      else { if (dir !== 0 && Math.abs(acc) >= 5) { const st = Math.min(1, Math.abs(acc) / 50); shake(5 + 13 * st, .25 + .75 * st); } dir = d; acc = v; }
     });
-    bottle.addEventListener('pointerup', () => { down = false; bottle.style.transform = ''; });
+    bottle.addEventListener('pointerup', () => { down = false; bottle.style.transform = ''; bottleDragged = travel > 6; setTimeout(() => { bottleDragged = false; }, 80); });
   })();
 
   /* ---- countdown to 22 Jan 2027, 20:00 IST ---- */
@@ -1345,12 +1366,12 @@
       ['.cover-wrap', 'ABS Client Spotlight', 'Your private invitation to an evening with ABS.'],
       ['.head, .inner > .row', 'The event', 'Fri 22 Jan 2027, 20:00 to 21:00 IST, online.'],
       ['#count', 'Countdown', 'Live time left until we go on air.'],
-      ['#vinylCard', 'Set the mood', 'Drag the needle onto the record for music.'],
+      ['#vinylCard', 'Set the mood', 'Scroll here and the music starts on its own.'],
       ['#agenda', 'Agenda', 'Three topics: strategy, live demos and networking.'],
       ['.flowpin', 'Event flow', 'The hour from welcome to closing toast.'],
       ['#why', 'Take-aways', 'What you will leave the evening with.'],
       ['#poll', 'Your pick', 'Tell us which session excites you most.'],
-      ['#champCard', 'Celebrate', 'Shake the bottle and pop the cork.'],
+      ['#champCard', 'Celebrate', 'Scroll here and the cork pops by itself.'],
       ['.faq', 'Good to know', 'Quick answers on joining and format.'],
       ['.about', 'About', 'What the Client Spotlight is all about.'],
       ['#regCard', 'Save your seat', 'Register with the gold button.']
@@ -1541,6 +1562,36 @@
     const v = $('#vol'); let sv = null; try { sv = localStorage.getItem('abs-vol'); } catch (e) {}
     if (sv !== null && !isNaN(+sv)) { v.value = sv; AE.vol = sv / 100; }
     v.addEventListener('input', () => { AE.setVol(v.value / 100); try { localStorage.setItem('abs-vol', v.value); } catch (e) {} });
+  })();
+
+  /* ---- automatic moments: scroll to the vinyl and the music starts, scroll to the champagne and it pops ---- */
+  (function () {
+    const sc = $('#cardScroll'); let vinylDone = false, popDone = false, popTimer = null, champSeen = false;
+    function startAutoPop() {
+      if (popDone || popped || pressure > 0 || popTimer) return;
+      popTimer = setInterval(() => {
+        if (!champSeen) return;
+        if (popped || pressure >= 100) { clearInterval(popTimer); popTimer = null; popDone = true; return; }
+        shake(15, .3 + .6 * Math.min(1, pressure / 80)); if (popped) { clearInterval(popTimer); popTimer = null; popDone = true; }
+      }, 250);
+    }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.target.id === 'vinylCard' && e.isIntersecting && !vinylDone && page.classList.contains('in')) {
+        vinylDone = true; if (!playing) { setPlaying(true); try { AE.ctx && AE.ctx.resume(); } catch (x) {} }
+      }
+      if (e.target.id === 'champCard') { champSeen = e.isIntersecting; if (e.isIntersecting && !popDone && page.classList.contains('in')) startAutoPop(); }
+    }), { root: sc, rootMargin: '-28% 0px -28% 0px' });
+    io.observe($('#vinylCard')); io.observe($('#champCard'));
+    try {
+      if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission !== 'function' && matchMedia('(pointer: coarse)').matches) {
+        let last = null, cool = 0;
+        addEventListener('devicemotion', (e) => {
+          const a = e.accelerationIncludingGravity; if (!a || !champSeen || popped) return; const m = Math.hypot(a.x || 0, a.y || 0, a.z || 0);
+          if (last !== null) { const d = Math.abs(m - last), now = performance.now(); if (d > 2.2 && now - cool > 140) { cool = now; const st = Math.min(1, d / 14); shake(5 + 13 * st, .25 + .75 * st); } } last = m;
+        });
+      }
+    } catch (x) {}
+    window.autoReset = () => { vinylDone = false; popDone = false; champSeen = false; clearInterval(popTimer); popTimer = null; };
   })();
 </script>
 </body>
