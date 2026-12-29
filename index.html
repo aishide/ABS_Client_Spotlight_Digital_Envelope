@@ -539,28 +539,28 @@
   html[data-theme="light"] #scrollcue { background: rgba(255,255,255,.95); color: #0f2f5c; border-color: rgba(15,47,92,.2); box-shadow: 0 8px 22px rgba(20,60,120,.2); }
   /* ---- event flow: a constellation. a comet travels the star-trail as you scroll; each act lights up as it arrives ---- */
   .fc-intro { margin-top: 12px; } .fc-intro h3 { font: 700 1.3rem/1.15 "Cormorant Garamond", Georgia, serif; } .fc-intro p { margin-top: 4px; color: var(--muted); font-size: .92rem; line-height: 1.45; }
-  .fconst { --fa: 169,208,245; --fg: 241,216,145; position: relative; height: 990px; margin-top: 6px; }
-  html[data-theme="light"] .fconst { --fa: 31,111,209; --fg: 196,140,30; }
+  .fconst { --fa: 169,208,245; --fg: 120,210,255; position: relative; height: 990px; margin-top: 6px; }
+  html[data-theme="light"] .fconst { --fa: 31,111,209; --fg: 14,132,235; }
   .fcsvg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .fcsvg.b { z-index: 1; } .fcsvg.t { z-index: 3; }
   .fcbase { fill: none; stroke: rgba(var(--fa),.28); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1.5 8; }
-  .fcfill { fill: none; stroke: rgb(var(--fg)); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(var(--fg),.85)); }
+  .fcfill { fill: none; stroke: rgb(var(--fg)); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 5px rgba(var(--fg),.95)) drop-shadow(0 0 14px rgba(var(--fg),.65)); }
   .nd .ring { fill: none; stroke: rgba(var(--fa),.35); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; }
   .nd .star { fill: rgba(var(--fa),.22); stroke: rgba(var(--fa),.6); stroke-width: 1; transition: fill .4s, stroke .4s; }
-  .nd.lit .star { fill: rgb(var(--fg)); stroke: #fff6d0; filter: drop-shadow(0 0 7px rgb(var(--fg))); }
+  .nd.lit .star { fill: rgb(var(--fg)); stroke: #e6f6ff; filter: drop-shadow(0 0 6px rgb(var(--fg))) drop-shadow(0 0 14px rgba(var(--fg),.7)); }
   .nd.lit .ring { stroke: rgba(var(--fg),.7); animation: ndp 2.4s ease-out infinite; }
   @keyframes ndp { from { transform: scale(1); opacity: .9; } to { transform: scale(2); opacity: 0; } }
-  #fcOrb .halo { fill: rgba(var(--fg),.28); } #fcOrb .core { fill: #fff8dc; filter: drop-shadow(0 0 8px rgb(var(--fg))) drop-shadow(0 0 14px rgb(var(--fg))); }
-  .fot { position: absolute; left: 0; top: 0; z-index: 6; padding: 3px 9px; border-radius: 999px; background: rgb(var(--fg)); color: #3a2600; font-weight: 700; font-size: .78rem; box-shadow: 0 0 14px rgba(var(--fg),.7); pointer-events: none; will-change: transform; }
+  #fcOrb .halo { fill: rgba(var(--fg),.3); } #fcOrb .core { fill: #f0fbff; filter: drop-shadow(0 0 8px rgb(var(--fg))) drop-shadow(0 0 18px rgb(var(--fg))); }
+  .fot { position: absolute; left: 0; top: 0; z-index: 6; padding: 3px 9px; border-radius: 999px; background: rgb(var(--fg)); color: #04203f; font-weight: 700; font-size: .78rem; box-shadow: 0 0 16px rgba(var(--fg),.8); pointer-events: none; will-change: transform; }
   .fcx { position: absolute; z-index: 2; width: calc(100% - 90px); padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(var(--fa),.24); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     background: linear-gradient(160deg, rgba(var(--fa),.12), rgba(var(--fa),.04)); opacity: calc(.2 + .8 * var(--a, 0)); transform: translateX(calc((1 - var(--a, 0)) * var(--dir, 1) * 28px)) scale(calc(.96 + .04 * var(--a, 0)));
     transition: border-color .4s, box-shadow .4s; will-change: opacity, transform; }
   .fcx.l { left: 78px; --dir: 1; } .fcx.r { right: 78px; --dir: -1; }
   .fcx.c { left: 50%; width: min(88%, 380px); margin-left: calc(min(88%, 380px) / -2); text-align: center; --dir: 1; }
   .fcx.c .fct { justify-content: center; }
-  .fcx.cur { border-color: rgba(var(--fg),.7); box-shadow: 0 0 30px rgba(var(--fg),.2); }
+  .fcx.cur { border-color: rgba(var(--fg),.75); box-shadow: 0 0 32px rgba(var(--fg),.28); }
   .fct { display: flex; align-items: center; gap: 10px; }
   .fci { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(var(--fa),.14); border: 1px solid rgba(var(--fa),.4); color: rgb(var(--fa)); transition: all .4s; } .fci svg { width: 17px; height: 17px; }
-  .fcx.cur .fci { background: rgb(var(--fg)); color: #3a2600; border-color: #fff2c0; box-shadow: 0 0 16px rgba(var(--fg),.6); }
+  .fcx.cur .fci { background: rgb(var(--fg)); color: #04203f; border-color: #d8f1ff; box-shadow: 0 0 18px rgba(var(--fg),.75); }
   .fcm { flex: 1; display: flex; flex-direction: column; } .fcx.c .fcm { flex: none; }
   .fcm i { font: italic 600 .82rem "Cormorant Garamond", Georgia, serif; letter-spacing: .14em; color: rgba(var(--fa),1); } .fcm time { font-weight: 700; font-size: .88rem; color: rgb(var(--fg)); }
   .fcx h3 { margin-top: 8px; font-size: 1.02rem; font-weight: 600; } .fcx p { margin-top: 2px; color: var(--muted); font-size: .88rem; line-height: 1.4; }
