@@ -1,92 +1,100 @@
-# ✉️ ABS Client Spotlight — Digital Envelope
+<div align="center">
 
-A modern, interactive digital envelope experience built for the **ABS Client Spotlight** event. Designed to deliver event invitations, client highlights, and spotlight details with elegance and interactivity.
+<!-- Luxury Waving Header -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:1a040a,40:4a1222,75:6b1d33,100:c2994a&height=200&section=header&text=ABS%20Client%20Spotlight&fontSize=44&fontColor=fff1cf&fontAlignY=38&desc=Interactive%20Digital%20Event%20Envelope&descSize=18&descAlignY=62&animation=fadeIn" alt="ABS Client Spotlight Header" />
 
----
+<br />
 
-## ✨ Features
+<!-- Animated Serif Tagline -->
+<img src="https://readme-typing-svg.demolab.com?font=Cormorant+Garamond&weight=600&size=24&duration=3000&pause=1200&color=E8CFA0&center=true&vCenter=true&width=600&lines=An+Evening+Celebrating+Our+Clients+%E2%9C%A8;Open+the+Golden+Seal+Digital+Envelope+%F0%9F%92%8C;Crafted+with+3D+Motion+%26+Champagne+Gold" alt="Tagline" />
 
-- **Interactive Envelope Animation:** Smooth open/close transition simulating a real physical envelope.
-- **Responsive Design:** Fully optimized for desktop, tablet, and mobile devices.
-- **Event Details & Highlights:** Displays key information about the ABS Client Spotlight event, schedules, and featured clients.
-- **Easy Customization:** Simple structure to update event dates, client details, branding, and messaging.
-- **Lightweight & Fast:** Built for quick loading and seamless sharing via link or email.
+<br /><br />
 
----
+<!-- Status & Tech Badges -->
+<p>
+  <img src="https://img.shields.io/badge/Experience-Digital_Envelope-4a1222?style=for-the-badge&labelColor=c2994a" alt="Digital Envelope" />
+  <img src="https://img.shields.io/badge/Edition-2026-2c0814?style=for-the-badge&labelColor=e8cfa0" alt="Edition 2026" />
+  <img src="https://img.shields.io/badge/Built_With-HTML5_%7C_CSS3_%7C_JS-5c182c?style=for-the-badge&labelColor=d4af63" alt="Tech Stack" />
+</p>
 
-## 🛠️ Tech Stack
+<br />
 
-*(Update this section with the exact technologies used in your repository)*
+<!-- Divider -->
+<img width="80%" src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=24&height=2" alt="Divider" />
 
-- **Frontend:** HTML5 / CSS3 / JavaScript (or React / Next.js)
-- **Styling:** Tailwind CSS / Custom CSS Animations
-- **Deployment:** Vercel / Netlify / GitHub Pages
+<br /><br />
 
----
+## ✨ About the Experience
 
-## 🚀 Getting Started
+**ABS Client Spotlight** is a luxury, interactive digital invitation designed to feel like opening a velvet, gold-foil-stamped envelope in real life.
 
-Follow these steps to run the project locally on your machine.
+<br />
 
-### Prerequisites
+| Feature | Visual Experience |
+| :--- | :--- |
+| **💌 3D Envelope Opening** | Smooth hinged flap animation triggered by breaking the **ABS** gold wax seal |
+| **✨ Ambient Particle Canvas** | Floating champagne-gold sparkles and soft blush petals with burst effects |
+| **🎟️ Sliding Invitation Card** | Elevated ivory & gold double-bordered card revealing event details |
+| **🥂 Interactive RSVP** | Glowing RSVP call-to-action button with instant confirmation modal |
 
-Make sure you have [Node.js](https://nodejs.org/) installed (if using a JS framework) or a modern web browser (if it's a static HTML/CSS/JS project).
+<br />
 
-### Installation
+<!-- Interactive Open / Close Envelope Preview -->
+<details>
+  <summary>
+    <img src="https://img.shields.io/badge/💌%20%20TAP%20TO%20PEEK%20INSIDE%20THE%20ENVELOPE%20%20💌-4a1222?style=for-the-badge&labelColor=b89146" alt="Peek inside" />
+  </summary>
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/your-username/abs-client-spotlight.git
-   ```
+<br />
 
-2. **Navigate to the project directory:**
-   ```bash
-   cd abs-client-spotlight
-   ```
+> **Event Details Preview**
+>
+> * **Event:** ABS Client Spotlight
+> * **Date:** October 24, 2026
+> * **Time:** 7:00 PM
+> * **Venue:** The Grand Atelier
+> * **Dress Code:** Formal
 
-3. **Install dependencies** *(if applicable)*:
-   ```bash
-   npm install
-   ```
+<br />
 
-4. **Run the development server** *(if applicable)*:
-   ```bash
-   npm run dev
-   ```
-   *(If this is a static site, simply open `index.html` in your browser.)*
+</details>
 
----
+<br /><br />
 
-## 📁 Project Structure
+<!-- Divider -->
+<img width="80%" src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=24&height=2" alt="Divider" />
 
-```text
-abs-client-spotlight/
-├── index.html          # Main entry point
-├── assets/             # Images, logos, and event media
-├── styles/             # Stylesheets and envelope animations
-├── scripts/            # Interactive logic
-└── README.md           # Project documentation
+<br /><br />
+
+## 🚀 Quick Start
+
+Open the digital envelope locally in seconds:
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/your-username/abs-client-spotlight.git
+
+# 2. Enter the project folder
+cd abs-client-spotlight
+
+# 3. Open index.html in any modern browser
 ```
 
----
+<br />
 
-## 🎨 Customization
+## 🎨 Palette
 
-To tailor this digital envelope for future spotlight events:
-1. Replace the event logo and client imagery inside the `assets/` folder.
-2. Update the invitation text, event date, time, and RSVP link in `index.html` (or your main data/config file).
-3. Adjust brand colors in the CSS variables or Tailwind configuration.
+<p>
+  <img src="https://img.shields.io/badge/Velvet_Burgundy-%234A1222-4a1222?style=flat-square" alt="Burgundy" />
+  <img src="https://img.shields.io/badge/Deep_Wine-%232C0814-2c0814?style=flat-square" alt="Wine" />
+  <img src="https://img.shields.io/badge/Champagne_Gold-%23E8CFA0-e8cfa0?style=flat-square" alt="Gold" />
+  <img src="https://img.shields.io/badge/Foil_Gold-%23B89146-b89146?style=flat-square" alt="Foil" />
+  <img src="https://img.shields.io/badge/Ivory_Card-%23FFFAF5-fffaf5?style=flat-square" alt="Ivory" />
+</p>
 
----
+<br /><br />
 
-## 🤝 Contributing
+<!-- Matching Waving Footer -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:c2994a,35:6b1d33,70:4a1222,100:1a040a&height=110&section=footer&text=See%20You%20There&fontSize=20&fontColor=fff1cf&fontAlignY=68" alt="Footer" />
 
-Contributions, issues, and feature requests are welcome! Feel free to open an issue or submit a pull request if you have ideas to improve the experience.
-
-- Aishi De
-
----
-
-## 📄 License
-
-This project is proprietary and intended for use with the **ABS Client Spotlight** event. *(Or replace with MIT License if open-source.)*
+</div>
