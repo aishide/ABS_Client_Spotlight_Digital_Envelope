@@ -83,6 +83,8 @@ To tailor this digital envelope for future spotlight events:
 
 Contributions, issues, and feature requests are welcome! Feel free to open an issue or submit a pull request if you have ideas to improve the experience.
 
+- Aishi De
+
 ---
 
 ## 📄 License
