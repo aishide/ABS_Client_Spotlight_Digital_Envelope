@@ -33,7 +33,7 @@
 <!-- Interactive Open / Close Envelope Preview -->
 <details>
   <summary>
-    <img src="https://img.shields.io/badge/💌%20%20TAP%20TO%20OPEN%20THE%20INVITATION%20%20💌-1e1b4b?style=for-the-badge&labelColor=7c3aed" alt="Tap to open" />
+    <img src="https://absclientspotlightdigitalenvelope.vercel.app" alt="Tap to open" />
   </summary>
 
 <br />
