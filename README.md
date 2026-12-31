@@ -33,10 +33,15 @@
 <!-- Interactive Open / Close Envelope Preview -->
 <details>
   <summary>
-    <src="https://absclientspotlightdigitalenvelope.vercel.app" alt="Tap to open" />
+    <img src="https://img.shields.io/badge/✉️_ABS_CLIENT_SPOTLIGHT-Tap_to_Open_Envelope-4f46e5?style=for-the-badge&logoColor=white" alt="Tap to open" />
   </summary>
 
 <br />
+
+### ✨ You're Invited!
+**[🚀 Open the Interactive Digital Envelope](https://absclientspotlightdigitalenvelope.vercel.app)**
+
+</details>
 
 ```
        . ✦  *  .  ˚  *  .  ✦ .
