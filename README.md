@@ -33,7 +33,7 @@
 <!-- Interactive Open / Close Envelope Preview -->
 <details>
   <summary>
-    <img src="https://absclientspotlightdigitalenvelope.vercel.app" alt="Tap to open" />
+    <src="https://absclientspotlightdigitalenvelope.vercel.app" alt="Tap to open" />
   </summary>
 
 <br />
